@@ -16,9 +16,7 @@ export function Navigation() {
   ];
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -36,23 +34,13 @@ export function Navigation() {
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
+        className={`site-nav fixed top-3 left-3 right-3 z-50 transition-all duration-300 ${
+          scrolled ? 'site-nav-scrolled' : ''
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="w-full px-5 md:px-10 py-3">
           <div className="flex items-center justify-between">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="text-xl tracking-wider"
-            >
-              <span className={scrolled ? 'text-black' : 'text-white'}>SSS</span>
-            </motion.div>
-
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-8">
+            <div className="nav-links hidden md:flex items-center gap-8">
               {navItems.map((item, index) => (
                 <motion.button
                   key={item.label}
@@ -60,18 +48,14 @@ export function Navigation() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 * index }}
                   onClick={() => scrollToSection(item.href)}
-                  className={`text-sm tracking-wider hover:opacity-60 transition-opacity ${
-                    scrolled ? 'text-black' : 'text-white'
-                  }`}
+                  className="nav-item text-sm tracking-wider text-white transition-opacity"
                 >
                   {item.label}
                 </motion.button>
               ))}
             </div>
-
-            {/* Mobile Menu Button */}
             <button
-              className={`md:hidden ${scrolled ? 'text-black' : 'text-white'}`}
+              className="md:hidden text-white"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -79,8 +63,6 @@ export function Navigation() {
           </div>
         </div>
       </motion.nav>
-
-      {/* Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -97,7 +79,7 @@ export function Navigation() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.1 * index }}
                   onClick={() => scrollToSection(item.href)}
-                  className="text-2xl text-white tracking-wider hover:opacity-60 transition-opacity"
+                  className="nav-item mobile-nav-item text-2xl text-white tracking-wider transition-opacity"
                 >
                   {item.label}
                 </motion.button>

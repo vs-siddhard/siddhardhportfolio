@@ -57,5 +57,8 @@
     server: {
       port: 3000,
       open: true,
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+      },
     },
   });
