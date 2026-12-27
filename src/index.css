@@ -2189,6 +2189,13 @@ body {
   }
 }
 
+@media (min-width: 1280px) {
+  .about-content-grid {
+    width: calc(100% + 3.5rem);
+    margin-inline: -0.75rem -2.75rem;
+  }
+}
+
 .about-copy-card {
   width: 100%;
   justify-self: stretch;
