@@ -2191,6 +2191,7 @@ body {
 
 @media (min-width: 1280px) {
   .about-content-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 800px);
     width: calc(100% + 3.5rem);
     margin-inline: -0.75rem -2.75rem;
   }
