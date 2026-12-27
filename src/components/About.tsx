@@ -1,6 +1,5 @@
 import { motion, useInView } from 'motion/react';
 import { useRef, useEffect, useState } from 'react';
-import { ImageWithFallback } from './figma/ImageWithFallback';
 import { ThreeDCard } from './ThreeDCard';
 
 function CountUpAnimation({ end, duration = 2 }: { end: number; duration?: number }) {
@@ -40,22 +39,20 @@ export function About() {
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-transparent via-white/70 to-transparent mx-auto"></div>
         </motion.div>
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
+        <div className="about-content-grid grid md:grid-cols-2 gap-12 items-stretch mb-20">
           <motion.div initial={{ opacity: 0, x: -50 }} animate={isInView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.8, delay: 0.2 }} className="relative">
             <div className="relative w-full max-w-md mx-auto">
               <motion.div className="absolute -inset-4 bg-gradient-to-r from-gray-400 to-gray-600 rounded-lg blur opacity-20" animate={{ scale: [1, 1.05, 1] }} transition={{ duration: 3, repeat: Infinity }} />
               <ThreeDCard>
-                <ImageWithFallback src="/profile-image.png" alt="Shanmukha Siddhard Sai" className="relative rounded-lg shadow-2xl w-full" />
+                <img src="/sid.jpeg" alt="Portrait of Shanmukha Siddhardh Sai" className="relative block w-full rounded-lg shadow-2xl" />
               </ThreeDCard>
             </div>
           </motion.div>
-          <motion.div initial={{ opacity: 0, x: 50 }} animate={isInView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.8, delay: 0.4 }} className="glass-panel rounded-3xl p-7 md:p-9 space-y-6 text-white">
-            <h3 className="text-3xl md:text-4xl text-white">Hi, I'm <span className="text-white/75">Shanmukha Siddhard Sai</span></h3>
-            <div className="space-y-4 text-white/70">
-              <p>I am currently studying at Gayatri Vidya Parishad College of Engineering in Visakhapatnam, pursuing a bachelor's degree in Artificial Intelligence and Machine Learning. In my first year, I chose to learn web development online.</p>
-              <p>In my initiative to learn over 20 skills online, using platforms like LetsUpgrade, where I attended online classes and boot camps to acquire knowledge and certificates. I have completed several certifications, including a 7-day Power BI certification course from CoursePe and I have learned HTML and CSS through LetsUpgrade.</p>
-              <p>Before this, I completed my intermediate education at Sri Saraswati Junior College in Nandigama, achieving a score of 96%. I also completed my 10th grade at Sri Chaitanya High School in Nandigama, where I scored 92.33%.</p>
-              <p>Outside of academics, I have a passion for music and photography. I believe that creativity is just as important as academic knowledge, and I strive to combine both in my pursuits.</p>
+          <motion.div initial={{ opacity: 0, x: 50 }} animate={isInView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.8, delay: 0.4 }} className="about-copy-card glass-panel rounded-3xl p-7 md:p-9 space-y-6 text-white">
+            <h3 className="about-name-heading text-3xl md:text-4xl text-white">Hi, I'm <span className="text-white/75">Shanmukha Siddhard Sai</span></h3>
+            <div className="about-copy-body space-y-4 text-white/70">
+              <p>I'm a third-year B.Tech student specializing in Artificial Intelligence and Machine Learning at Gayatri Vidya Parishad College of Engineering, Visakhapatnam. I'm passionate about exploring emerging technologies, building meaningful solutions, and understanding how AI can solve real-world problems. I enjoy experimenting with new ideas and continuously expanding my technical knowledge.</p>
+              <p>Beyond academics, I love working on projects that combine AI, creativity, and user experience. My interests include machine learning, frontend development, UI/UX design, and research. I believe in learning by building, staying curious, and turning ideas into practical solutions that make a difference.</p>
             </div>
           </motion.div>
         </div>

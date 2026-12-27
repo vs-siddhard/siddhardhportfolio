@@ -9,6 +9,7 @@ import { Services } from './components/Services';
 import { Skills } from './components/Skills';
 import { Experience } from './components/Experience';
 import { Contact } from './components/Contact';
+import SplashCursor from './components/SplashCursor';
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -51,6 +52,14 @@ export default function App() {
       <Skills />
       <Experience />
       <Contact />
+      <SplashCursor
+        rainbow
+        size={1.55}
+        force={1}
+        swirl={3}
+        trail={1}
+        clickSplash
+      />
       </div>
     </div>
   );
