@@ -41,10 +41,10 @@ export function Hero() {
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="mb-6">
           <h1 className="text-6xl md:text-8xl lg:text-9xl tracking-tight leading-none mb-4">
             <motion.span className="block bg-gradient-to-r from-gray-400 via-white to-gray-400 bg-clip-text text-transparent" animate={{ backgroundPosition: ['0%', '100%', '0%'] }} transition={{ duration: 5, repeat: Infinity, ease: 'linear' }} style={{ backgroundSize: '200%' }}>
-              Velagaleti Shanmukha Siddhard Sai
+              EXPLORE MY
             </motion.span>
             <motion.span className="block bg-gradient-to-r from-white via-gray-300 to-white bg-clip-text text-transparent" animate={{ backgroundPosition: ['0%', '100%', '0%'] }} transition={{ duration: 5, repeat: Infinity, ease: 'linear', delay: 0.5 }} style={{ backgroundSize: '200%' }}>
-              AI &amp; Full-Stack Developer
+              PORTFOLIO
             </motion.span>
           </h1>
         </motion.div>
