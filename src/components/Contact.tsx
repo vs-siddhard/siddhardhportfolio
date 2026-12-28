@@ -6,7 +6,7 @@ export function Contact() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
   const socialLinks = [
-    { name: 'Instagram', icon: Instagram, url: 'https://www.instagram.com/mr_siddhardh?igsh=MWp5cXYwbmZwM2dkcw==', color: 'hover:text-pink-500' },
+    { name: 'Instagram', icon: Instagram, url: 'https://www.instagram.com/_sidddhardh/', color: 'hover:text-pink-500' },
     { name: 'GitHub', icon: Github, url: 'https://github.com/vs-siddhard', color: 'hover:text-purple-500' },
     { name: 'LinkedIn', icon: Linkedin, url: 'https://www.linkedin.com/in/vssiddhardsai/', color: 'hover:text-blue-500' },
     { name: 'Email', icon: Mail, url: 'mailto:velagaletsiddhardh2007@gmail.com', color: 'hover:text-red-500' },
